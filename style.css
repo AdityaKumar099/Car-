@@ -1,0 +1,166 @@
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+}
+
+/* The Three.js canvas fills the whole screen */
+canvas {
+  display: block;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ===== SCREENS (start & game over) ===== */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.82);
+  z-index: 100;
+}
+
+.screen.hidden {
+  display: none;
+}
+
+.screen-box {
+  background: linear-gradient(145deg, #1a1a2e, #16213e);
+  border: 2px solid #e94560;
+  border-radius: 20px;
+  padding: 48px 56px;
+  text-align: center;
+  color: #fff;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 0 60px rgba(233, 69, 96, 0.3);
+}
+
+.screen-box h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  color: #e94560;
+  text-shadow: 0 0 20px rgba(233, 69, 96, 0.6);
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: #aaa;
+  margin-bottom: 28px;
+  letter-spacing: 1px;
+}
+
+.controls-info {
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 32px;
+  font-size: 0.95rem;
+  color: #ccc;
+  line-height: 2;
+}
+
+.score-display {
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 32px;
+  font-size: 1.1rem;
+  color: #fff;
+  line-height: 2;
+}
+
+.score-display span {
+  color: #e94560;
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+  display: inline-block;
+  padding: 14px 48px;
+  background: #e94560;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+  box-shadow: 0 4px 20px rgba(233, 69, 96, 0.4);
+  text-transform: uppercase;
+}
+
+.btn:hover {
+  background: #ff6b81;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(233, 69, 96, 0.5);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* ===== HUD ===== */
+#hud {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 18px 28px;
+  z-index: 50;
+  pointer-events: none;
+}
+
+#hud.hidden {
+  display: none;
+}
+
+#hud-left, #hud-center, #hud-right {
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(233, 69, 96, 0.4);
+  border-radius: 12px;
+  padding: 10px 20px;
+  text-align: center;
+  min-width: 100px;
+}
+
+.hud-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #e94560;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+#speed-display, #score-display, #level-display {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+/* Mobile fallback hint */
+@media (max-width: 500px) {
+  .screen-box h1 { font-size: 2.2rem; }
+  .screen-box { padding: 32px 24px; }
+}
